@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #FDFBF7;
+  --color-ink: #232323;
+  --color-lantern: #D62828;
+  --color-gold: #C5A059;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
 }
 
 body {
-  background: var(--background);
+  /* Pattern Background */
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' opacity='0.5'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+
+  /* Fonts - mapped here because Next.js injects variables on body */
+  --font-street: var(--font-spartan);
+  --font-story: var(--font-lora);
+
+  font-family: var(--font-story);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-street);
+}
+
+/* Utility Patterns */
+.pattern-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='20' viewBox='0 0 40 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.1'%3E%3Cpath d='M0 20 A20 20 0 0 1 40 20' /%3E%3Cpath d='M-20 20 A20 20 0 0 1 20 20' /%3E%3Cpath d='M20 20 A20 20 0 0 1 60 20' /%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-kumo {
+  background-image: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A059' stroke-width='1' stroke-opacity='0.1'%3E%3Cpath d='M0 25 Q12.5 0 25 25 T50 25' /%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-asanoha {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23C5A059' stroke-width='0.5' stroke-opacity='0.2'%3E%3Cpath d='M20 0 L40 10 L20 20 L0 10 Z' /%3E%3Cpath d='M20 20 L40 30 L20 40 L0 30 Z' /%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Torn Paper Edge Utility */
+.torn-paper-top {
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 25 L50 0 L100 25 L150 5 L200 30 L250 10 L300 35 L350 5 L400 30 L450 10 L500 35 L550 5 L600 30 L650 10 L700 35 L750 5 L800 30 L850 10 L900 35 L950 5 L1000 30 L1050 10 L1100 35 L1150 5 L1200 30 L1250 10 L1300 35 L1350 5 L1400 30 L1440 10 V50 H0 Z' fill='black'/%3E%3C/svg%3E");
+  mask-repeat: repeat-x;
+  mask-size: auto 30px;
 }
